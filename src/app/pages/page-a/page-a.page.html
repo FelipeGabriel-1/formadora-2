@@ -1,0 +1,36 @@
+<ion-header>
+  <ion-toolbar>
+      <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/tab1"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Consulta de CEP</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-item>
+    <ion-input
+      [(ngModel)]="cep"
+      placeholder="Digite o CEP (somente números)"
+      maxlength="8"
+      type="text">
+    </ion-input>
+    <ion-button (click)="buscarCep()">Buscar</ion-button>
+  </ion-item>
+
+  <div *ngIf="errorMessage" class="ion-text-danger ion-padding">
+    {{ errorMessage }}
+  </div>
+
+  <ion-card *ngIf="endereco">
+    <ion-card-header>
+      <ion-card-title>{{ endereco.logradouro || 'Sem logradouro' }}</ion-card-title>
+      <ion-card-subtitle>{{ endereco.bairro || 'Sem bairro' }}</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      Cidade: {{ endereco.localidade }} - {{ endereco.uf }} <br>
+      CEP: {{ endereco.cep }}
+    </ion-card-content>
+  </ion-card>
+</ion-content>
+
